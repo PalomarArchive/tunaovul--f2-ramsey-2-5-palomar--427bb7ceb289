@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The binary subspace Ramsey number R(2,5) = 8"
+  description: >-
+    The binary subspace Ramsey number R(2,5) is 8. Every red-blue
+    colouring of the nonzero vectors of the eight-dimensional space over
+    the field of two elements forces a red plane or a blue subspace of
+    dimension five. Some colouring in dimension seven avoids both.
+    This answers the first open finite case in Section 3.5 of the report
+    of BIRS workshop 25w5364 (September 2025), which asks whether
+    k_min(8) = 6. The answer is yes.
+  authors:
+    - "Tuna Ovul"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tuna Ovul"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D10", "51E20"]
+
+sources:
+  - title: "The value R(2,5) = 8"
+    authors:
+      - "Tuna Ovul"
+    contributors:
+      - name: "GPT-6.3 Astra (OpenAI)"
+        role: "AI system that found the proof, wrote the manuscript and formalized the result"
+      - name: "Claude (Anthropic)"
+        role: "AI system that reviewed an earlier argument and rebuilt the Lean proof"
+    id: "https://github.com/tunaovul/f2-subspace-ramsey-bounds"
+    type: manuscript
+    location: "https://github.com/tunaovul/f2-subspace-ramsey-bounds/tree/897ed5255f305380470e28fb0725d67282c6a2dc"
+    relationship: formalizes
+    note: >-
+      The public repository contains the proof in SMALL.md and the
+      Lean v4.33.1 theorem check_25. The result here is the theorem at
+      the start of that manuscript.
+    author_endorsement: participated
+  - title: "Finite Geometry and Ramsey Theory, Section 3.5"
+    type: manuscript
+    id: "https://www.birs.ca/workshops/2025/25w5364/report25w5364.pdf"
+    location: "Report of BIRS workshop 25w5364, September 2025, Section 3.5"
+    relationship: background
+    note: >-
+      Posed by a problem group of the workshop (Ravi, Pepe, Boyadzhiyska and
+      Frederickson). The question concerns the least k for which some sum-free set
+      in dimension eight meets every k-dimensional subspace.
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://github.com/tunaovul/f2-subspace-ramsey-bounds/tree/897ed5255f305380470e28fb0725d67282c6a2dc/R25"
+    relationship: builds-on
+    note: >-
+      This port adapts the ten R25 modules to Lean v4.35.0 and Mathlib
+      v4.35.0. The theorem uses finite sets in place of Boolean colourings.
+
+status:
+  scope: >-
+    For every set A of vectors in dimension eight, some two-dimensional
+    subspace has all its nonzero vectors in A or some five-dimensional
+    subspace has all its nonzero vectors outside A. The universal statement
+    fails in dimension seven. The field in both cases is ZMod 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: "Codex CLI"
+      tool_setup: >-
+        GPT-6.3 Astra found the argument and wrote the source proof in Lean.
+        For this port it adapted the module headers and lemma names, wrote
+        the finite set proof and checked the package with Lean v4.35.0.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: >-
+        The maintainer requested both dimensions explicitly in plain
+        Mathlib, with no restriction on membership of the zero vector.
+    - method: agent
+      models: ["Claude"]
+      framework: "not recorded"
+      tool_setup: >-
+        Claude reviewed an earlier computer-assisted proof of the finite
+        case and rebuilt the Lean development in the source repository.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not recorded"
+      prompting_notes: "The source README records the review and rebuild."
+  spend_usd: "not tracked"
+  notes: >-
+    Tuna Ovul chose the research direction and decided on publication.
+    AI systems wrote the proof and the Lean formalization.
+
+fidelity:
+  divergences: >-
+    In check_25, a Boolean function assigns a colour to each vector.
+    In the public statement a nonzero vector is red exactly when it
+    belongs to A. Both alternatives ignore zero. The internal predicate
+    R25.Ramsey excludes zero from the red set, so the solution removes
+    zero in dimension eight. In dimension seven it applies the proposed
+    universal property to sets that already omit zero.
+
+review:
+  status: "unchecked"
+  reviewers:
+    - "none"
+  notes: >-
+    No human expert has checked this work. The lower bound is elementary
+    and not new. The source search omitted MathSciNet, used incomplete
+    citation lists and usually covered only the relevant statements.
+    Only the abstract of Stolk’s 2024 thesis was available to the searchers.
+
+alignment:
+  namespace: "SubspaceRamsey"
+  statements:
+    - source: "Theorem in SMALL.md and check_25 in the source repository"
+      lean: "SubspaceRamsey.ramsey_two_five"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Solution applies R25.R₂_2_5. The dimension-eight argument uses
+        hyperplane sections. A set of 24 vectors witnesses failure in
+        dimension seven.
+
+acknowledgements: >-
+  Ravi, Pepe, Boyadzhiyska and Frederickson posed the finite question.
+  The source credits Brouwer, Bruen and Wehlau for work on caps and
+  Khatirinejad and Lišonek for data covering the dimension-seven example.
+  The formalization uses Lean and Mathlib.
